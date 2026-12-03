@@ -1,0 +1,9 @@
+{
+  "name": "teste-mongodb-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Projeto didático para testar MongoDB Atlas com Vercel Functions",
+  "dependencies": {
+    "mongodb": "^6.21.0"
+  }
+}

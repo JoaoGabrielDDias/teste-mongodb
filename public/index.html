@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teste MongoDB</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px 16px; background: #f3f5f9;
+      color: #172033; font-family: Arial, sans-serif;
+    }
+    main {
+      width: 100%; max-width: 620px; margin: 25px auto;
+      background: white; padding: 24px; border-radius: 16px;
+      box-shadow: 0 8px 30px #17203312;
+    }
+    h1 { margin-top: 0; font-size: 25px; }
+    p { color: #647084; line-height: 1.5; }
+    input, button {
+      width: 100%; padding: 14px; border-radius: 9px;
+      font-size: 16px; margin-top: 10px;
+    }
+    input { border: 1px solid #ccd3df; }
+    button {
+      border: 0; background: #2459d3; color: white;
+      font-weight: bold; cursor: pointer;
+    }
+    button.secundario { background: #253047; }
+    button.excluir { width: auto; margin: 0; padding: 8px 12px; background: #c73737; }
+    .status {
+      margin: 16px 0; padding: 13px; border-radius: 9px;
+      background: #eef2f8; overflow-wrap: anywhere;
+    }
+    .item {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; padding: 13px 0; border-bottom: 1px solid #e8ebf0;
+    }
+    .item small { display: block; color: #7b8494; margin-top: 5px; }
+    #mensagem { min-height: 22px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>🗄️ Teste de Banco de Dados</h1>
+    <p>Projeto básico para aprender a conectar uma tela ao backend e ao MongoDB.</p>
+
+    <button class="secundario" onclick="testarConexao()">Testar conexão com MongoDB</button>
+    <div class="status" id="status">Conexão ainda não testada.</div>
+
+    <h2>Cadastrar registro</h2>
+    <input id="nome" type="text" maxlength="80" placeholder="Digite um nome">
+    <button onclick="salvar()">Salvar no banco</button>
+    <div id="mensagem"></div>
+
+    <h2>Registros salvos</h2>
+    <button class="secundario" onclick="listar()">Atualizar lista</button>
+    <div id="lista">Carregue os registros para visualizar.</div>
+  </main>
+
+  <script>
+    const API = "/api/registros";
+
+    async function testarConexao() {
+      const area = document.getElementById("status");
+      area.textContent = "Testando conexão...";
+      try {
+        const resposta = await fetch(API + "?acao=status");
+        const dados = await resposta.json();
+        area.textContent = dados.sucesso
+          ? "✅ " + dados.mensagem + " Banco: " + dados.banco
+          : "❌ " + dados.mensagem;
+      } catch (erro) {
+        area.textContent = "❌ Não foi possível acessar a API: " + erro.message;
+      }
+    }
+
+    async function salvar() {
+      const campo = document.getElementById("nome");
+      const mensagem = document.getElementById("mensagem");
+      const nome = campo.value.trim();
+
+      if (!nome) {
+        mensagem.textContent = "Digite um nome antes de salvar.";
+        return;
+      }
+
+      mensagem.textContent = "Salvando...";
+      try {
+        const resposta = await fetch(API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nome })
+        });
+        const dados = await resposta.json();
+
+        if (!resposta.ok) throw new Error(dados.mensagem || "Falha ao salvar");
+
+        mensagem.textContent = "✅ " + dados.mensagem;
+        campo.value = "";
+        await listar();
+      } catch (erro) {
+        mensagem.textContent = "❌ " + erro.message;
+      }
+    }
+
+    async function listar() {
+      const area = document.getElementById("lista");
+      area.textContent = "Carregando...";
+      try {
+        const resposta = await fetch(API);
+        const dados = await resposta.json();
+        if (!resposta.ok) throw new Error(dados.mensagem || "Falha ao listar");
+
+        area.innerHTML = "";
+        if (!dados.registros.length) {
+          area.textContent = "Nenhum registro cadastrado ainda.";
+          return;
+        }
+
+        dados.registros.forEach(registro => {
+          const item = document.createElement("div");
+          item.className = "item";
+
+          const texto = document.createElement("div");
+          texto.textContent = registro.nome;
+          const data = document.createElement("small");
+          data.textContent = registro.criadoEm
+            ? new Date(registro.criadoEm).toLocaleString("pt-BR")
+            : "";
+          texto.appendChild(data);
+
+          const botao = document.createElement("button");
+          botao.className = "excluir";
+          botao.textContent = "Excluir";
+          botao.onclick = () => excluir(registro._id);
+
+          item.append(texto, botao);
+          area.appendChild(item);
+        });
+      } catch (erro) {
+        area.textContent = "❌ " + erro.message;
+      }
+    }
+
+    async function excluir(id) {
+      if (!confirm("Deseja excluir este registro?")) return;
+      try {
+        const resposta = await fetch(API + "?id=" + encodeURIComponent(id), {
+          method: "DELETE"
+        });
+        const dados = await resposta.json();
+        if (!resposta.ok) throw new Error(dados.mensagem || "Falha ao excluir");
+        document.getElementById("mensagem").textContent = "✅ " + dados.mensagem;
+        await listar();
+      } catch (erro) {
+        document.getElementById("mensagem").textContent = "❌ " + erro.message;
+      }
+    }
+
+    listar();
+  </script>
+</body>
+</html>
