@@ -1,14 +1,14 @@
 <!doctype html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=preconnect href="https://imgcentauro-a.akamaihd.net"><title>Radar • Exposição</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#eef2f6;color:#14253b;font:15px system-ui;max-width:950px}header{background:#11263f;color:white;padding:20px;border-radius:0 0 22px 22px}small,.muted{color:#546579;font-size:13px}header small{color:#73e4c6;letter-spacing:2px;font-weight:bold}h1{font-size:24px;margin:6px 0}progress{width:100%;accent-color:#23cb98;height:12px}nav,section,.row{display:flex;gap:7px;align-items:center}nav{margin-top:12px}button,select,input{font:600 14px system-ui;padding:12px 9px;background:white;color:inherit;border:1px solid #dbe1eb;border-radius:11px;min-width:0;cursor:pointer}button:active{transform:scale(.96)}nav button{background:#233b56;color:white;flex:1;border:1px solid transparent;font-size:12px;padding:8px 0}nav b{display:block;font-size:21px}nav .on{border-color:#64e8c1;color:#71efcf}section{flex-wrap:wrap;padding:12px 14px;background:#eef2f6;position:sticky;top:0;z-index:1}input{flex:1;font-size:16px;width:100%;cursor:text}.primary{background:#175ada;color:white;border-color:transparent}select{flex:1}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:10px;padding:10px 14px}article,details,dialog{background:white;border:1px solid #dce4ec;border-radius:16px;padding:15px}article{display:flex;flex-direction:column;gap:7px}article .row:last-child{margin-top:auto}article button{flex:1}strong{font-size:17px}code{font:bold 15px monospace}i{font:700 12px system-ui;background:#e8efff;color:#204a9a;border-radius:6px;padding:5px 8px}em{font:600 12px system-ui;margin-left:auto;color:#875500}.s1{color:#007355}.s2{color:#b52e26}.yes{color:#007355;background:#e4f8f1;border-color:#bfe9da}.no{color:#ae382f;background:#fff2ef;border-color:#f8d5ce}details{margin:0 14px;padding:10px;font-size:14px}summary{cursor:pointer;font-weight:bold}details button{margin-top:8px}dialog{width:min(92%,420px);color:inherit}dialog::backdrop{background:#0c203dbb}video{width:100%}#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#14253b;color:white;padding:12px;border-radius:12px;z-index:2;width:max-content;max-width:95%}#toast button{color:#14253b;margin-left:8px}#info,#warn{margin:6px 16px}#warn{color:#ae382f}
-.photo{width:100%;height:156px;object-fit:contain;display:block;filter:brightness(1.115);mask-image:linear-gradient(transparent,#000 13%,#000 87%,transparent);border-radius:14px}.missing{text-align:center;padding:18px;color:#657588}article{content-visibility:auto;contain-intrinsic-size:auto 335px}#result{padding:12px;background:#edf4ff;border-radius:12px}video{max-height:48vh}#cam video{max-height:36vh}#cam button{margin:4px 0}#result{overflow-wrap:anywhere}.origin{color:#175275;font-weight:600}.origin:empty{display:none}</style>
+.photo{width:100%;height:156px;object-fit:contain;display:block;filter:brightness(1.115);mask-image:linear-gradient(transparent,#000 13%,#000 87%,transparent);border-radius:14px}.missing{text-align:center;padding:18px;color:#657588}article{content-visibility:auto;contain-intrinsic-size:auto 335px}#result{padding:12px;background:#edf4ff;border-radius:12px}video{max-height:48vh}#cam video{max-height:36vh}#cam button{margin:4px 0}#result{overflow-wrap:anywhere}.origin{color:#175275;font-weight:600}.origin:empty{display:none}#lens{position:relative;width:min(100%,36vh);aspect-ratio:1;margin:10px auto;border-radius:16px;overflow:hidden;background:#102138}#lens video{height:100%;object-fit:cover}#lens:after{content:'';position:absolute;inset:14%;border:2px solid #66ffda;border-radius:12px;box-shadow:0 0 0 100vmax #10213865;pointer-events:none}#zoomBar{display:flex;align-items:center;gap:10px}#zoomBar input{padding:0}#zoomBar output{min-width:3em}#cam:has(#resumeScan:not([hidden])) #lens{display:none}#cam:has(#resumeScan:not([hidden])) #zoomBar{display:none}</style><script defer src="./jsQR.js"></script>
 <header><small>◉ RADAR &nbsp; / &nbsp; CALÇADOS</small><h1>Conferência de exposição</h1><div id=percent></div><progress id=bar></progress><nav id=tabs></nav></header>
 <section><input type=search id=q placeholder="Bipe o SKU ou busque" aria-label="Busca"><button class=primary onclick="scan()">▥ Escanear</button><div style="width:100%" class=row><select id=mesa aria-label=Mesa><option value="">Todas as mesas</option></select><select id=filter aria-label=Filtro><option>Maior estoque</option><option>Ponta</option><option>Avaria</option><option>Última unidade</option><option>Grade completa</option></select></div></section>
 <dialog id=gate><h2>Radar · Calçados</h2><form onsubmit="event.preventDefault();unlock()"><p>Selecione a base JSON do Radar. Ela ficará salva só neste navegador.</p><input type=file id=baseFile accept=".json,application/json"><p id=errorMsg></p><button class=primary>Abrir conferência</button></form></dialog>
 <dialog id=editor><h3 id=heading></h3><p id=guide></p><textarea id=lines rows=7 style="width:100%;font-size:16px"></textarea><p id=problem role=alert></p><button onclick="editor.close()">Cancelar</button> <button class=primary onclick="applySizes()">Salvar</button></dialog>
 <div id=warn></div><details><summary>Numerações, relatório e nova conferência</summary><button onclick="editSizes('')">Importar numerações</button> <button onclick="localStorage.removeItem('radar.base');location.reload()">Fechar base</button><p>Os números do topo acompanham a mesa selecionada. Busca e filtros alteram só a lista. Bipe na busca com Enter ou use a câmera. Códigos de 12 caracteres usam os 8 primeiros. A câmera registra a origem e pausa após a leitura. A busca com Enter conta como manual. Para associar uma etiqueta, leia o código e informe o SKU de 8 caracteres.</p><button onclick="report()">Exportar tudo em CSV</button> <button onclick="restart()">Nova conferência</button><p>Dados locais neste navegador. A nova conferência mantém as etiquetas vinculadas.</p></details>
 <div id=info class=muted></div><main id=list></main>
-<dialog id=cam><b>QR Code ou código de barras</b><video playsinline muted autoplay></video><p id=result role=status>Aponte para uma etiqueta por vez.</p><button class=primary id=resumeScan hidden onclick="resumeReading()">Próxima etiqueta</button> <button id=undoScan hidden onclick="undoLast();this.hidden=true;result.textContent='Última leitura desfeita. Retire a etiqueta do enquadramento.'">Desfazer última</button> <button onclick="cam.close()">Fechar câmera</button></dialog><div id=toast hidden></div>
+<dialog id=cam><b>QR Code ou código de barras</b><div id=lens><video playsinline muted autoplay></video></div><div id=zoomBar><label for=magnify>Zoom</label><input id=magnify type=range min=1 max=4 step=0.1 value=1><output id=power>1×</output><button id=lamp hidden>Luz</button></div><small id=modeInfo></small><p id=result role=status>Aponte para uma etiqueta por vez.</p><button class=primary id=resumeScan hidden onclick="resumeReading()">Próxima etiqueta</button> <button id=undoScan hidden onclick="undoLast();this.hidden=true;result.textContent='Última leitura desfeita. Retire a etiqueta do enquadramento.'">Desfazer última</button> <button onclick="cam.close()">Fechar câmera</button></dialog><div id=toast hidden></div>
 <script>
 let raw
 const items=[],labels=['Pendente','Exposto','Não exposto'],key='radar.store.1'
@@ -152,16 +152,59 @@ function restart(){if(confirm('Limpar todas as marcações de todas as mesas? Ex
 function report(){
 let rows=[['Mesa','SKU','Produto','Cor','Estoque','Grade','Sinalização','Exposição','Registro','Método','Numerações','Etiquetas'],...items.map(x=>[x.m,x.id,x.name,x.color,x.n,x.grade,x.flag,labels[statusOf(x)],state.s[x.id]?.time||'',state.s[x.id]?.method||'',sizeText(x),Object.keys(state.links).filter(k=>state.links[k]==x.id).join(' ')])]
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(c=>'"'+c+'"').join(';')).join('\r\n')],{type:'text/csv'}));a.download='Radar-'+Date.now()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function centerFrame(ctx,video,fraction,scale){
+let side=Math.min(video.videoWidth,video.videoHeight)*fraction
+let px=Math.round(Math.min(900,side*scale))
+if(ctx.canvas.width!==px)ctx.canvas.width=ctx.canvas.height=px
+ctx.imageSmoothingEnabled=true
+ctx.drawImage(video,(video.videoWidth-side)/2,(video.videoHeight-side)/2,side,side,0,0,px,px)
+return px
+}
+function decodeSmall(ctx,video,z,pass){
+let n=centerFrame(ctx,video,(pass%3===1?.36:.72)/z,pass%3===1?2:1)
+let data=ctx.getImageData(0,0,n,n).data
+if(pass%3===2){
+let lo=255,hi=0
+for(let i=0;i<data.length;i+=4){let y=(data[i]+2*data[i+1]+data[i+2])/4;lo=Math.min(lo,y);hi=Math.max(hi,y)}
+if(hi-lo>12)for(let i=0;i<data.length;i+=4){let y=(data[i]+2*data[i+1]+data[i+2])/4;data[i]=data[i+1]=data[i+2]=(y-lo)*255/(hi-lo)}
+}
+let qr=jsQR(data,n,n,{inversionAttempts:'dontInvert'})
+return qr?.data?[{rawValue:qr.data,format:'qr_code'}]:[]
+}
 async function scan(){
-let video=cam.querySelector('video'),stream,previous=''
+let video=cam.querySelector('video'),stream,previous='',pass=0,z=1,detector
 try{
-let detector=new BarcodeDetector()
-stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}})
+try{detector=new BarcodeDetector()}catch{}
+if(!detector&&!window.jsQR)throw Error()
+let ctx=document.createElement('canvas').getContext('2d',{willReadFrequently:true})
+stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1440}}})
+let track=stream.getVideoTracks()[0],caps=track.getCapabilities?.()||{}
 video.srcObject=stream;cam.onclose=()=>{stream.getTracks().forEach(t=>t.stop());video.srcObject=null}
 resumeReading();toast.hidden=true;cam.showModal();await video.play()
+let adjust=opts=>track.applyConstraints({advanced:[opts]})
+let focus=caps.focusMode?.includes('continuous')?{focusMode:'continuous'}:{}
+if(focus.focusMode)await adjust(focus).catch(()=>{})
+let real=!!caps.zoom&&caps.zoom.max>1
+magnify.min=real?Math.max(1,caps.zoom.min):1;magnify.max=real?Math.min(6,caps.zoom.max):4;magnify.step=real?caps.zoom.step||.1:.1
+video.style.transform='none'
+magnify.oninput=async()=>{
+let v=Number(magnify.value)
+if(real){try{await adjust({...focus,zoom:v})}catch{real=false}}
+if(!real){z=v;video.style.transform='scale('+z+')'}
+power.textContent=v.toFixed(1)+'×'
+}
+magnify.value=real?Math.min(2,caps.zoom.max):1;await magnify.oninput()
+lamp.hidden=!caps.torch;lamp.textContent='Luz'
+lamp.onclick=async()=>{let on=lamp.textContent==='Luz';try{await adjust({...focus,...(real?{zoom:+magnify.value}:{}),torch:on});lamp.textContent=on?'Apagar':'Luz'}catch{lamp.hidden=true}}
+modeInfo.textContent=detector?'Centralize o QR ou as barras no quadro.':'Apenas QR Code neste navegador.'
 while(cam.open&&video.srcObject===stream){
-if(paused){await new Promise(resolve=>setTimeout(resolve,180));continue}
-let hits=await detector.detect(video)
+if(paused||!video.videoWidth){await new Promise(resolve=>setTimeout(resolve,180));continue}
+let hits=[]
+if(detector){
+centerFrame(ctx,video,.72/z,1)
+try{hits=await detector.detect(ctx.canvas)}catch{detector=null;modeInfo.textContent='Apenas QR Code neste navegador.'}
+}
+if(!hits.length&&window.jsQR&&cam.open&&video.srcObject===stream)hits=decodeSmall(ctx,video,z,pass++)
 if(!cam.open||video.srcObject!==stream)return
 if(!hits.length)previous=''
 else if(hits.length>1)feedback('Enquadre apenas uma etiqueta.')
