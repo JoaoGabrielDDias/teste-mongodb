@@ -1,14 +1,14 @@
 <!doctype html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=preconnect href="https://imgcentauro-a.akamaihd.net"><title>Radar • Exposição</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#eef2f6;color:#14253b;font:15px system-ui;max-width:950px}header{background:#11263f;color:white;padding:20px;border-radius:0 0 22px 22px}small,.muted{color:#546579;font-size:13px}header small{color:#73e4c6;letter-spacing:2px;font-weight:bold}h1{font-size:24px;margin:6px 0}progress{width:100%;accent-color:#23cb98;height:12px}nav,section,.row{display:flex;gap:7px;align-items:center}nav{margin-top:12px}button,select,input{font:600 14px system-ui;padding:12px 9px;background:white;color:inherit;border:1px solid #dbe1eb;border-radius:11px;min-width:0;cursor:pointer}button:active{transform:scale(.96)}nav button{background:#233b56;color:white;flex:1;border:1px solid transparent;font-size:12px;padding:8px 0}nav b{display:block;font-size:21px}nav .on{border-color:#64e8c1;color:#71efcf}section{flex-wrap:wrap;padding:12px 14px;background:#eef2f6;position:sticky;top:0;z-index:1}input{flex:1;font-size:16px;width:100%;cursor:text}.primary{background:#175ada;color:white;border-color:transparent}select{flex:1}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:10px;padding:10px 14px}article,details,dialog{background:white;border:1px solid #dce4ec;border-radius:16px;padding:15px}article{display:flex;flex-direction:column;gap:7px}article .row:last-child{margin-top:auto}article button{flex:1}strong{font-size:17px}code{font:bold 15px monospace}i{font:700 12px system-ui;background:#e8efff;color:#204a9a;border-radius:6px;padding:5px 8px}em{font:600 12px system-ui;margin-left:auto;color:#875500}.s1{color:#007355}.s2{color:#b52e26}.yes{color:#007355;background:#e4f8f1;border-color:#bfe9da}.no{color:#ae382f;background:#fff2ef;border-color:#f8d5ce}details{margin:0 14px;padding:10px;font-size:14px}summary{cursor:pointer;font-weight:bold}details button{margin-top:8px}dialog{width:min(92%,420px);color:inherit}dialog::backdrop{background:#0c203dbb}video{width:100%}#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#14253b;color:white;padding:12px;border-radius:12px;z-index:2;width:max-content;max-width:95%}#toast button{color:#14253b;margin-left:8px}#info,#warn{margin:6px 16px}#warn{color:#ae382f}
-.photo{width:100%;height:156px;object-fit:contain;display:block;filter:brightness(1.115);mask-image:linear-gradient(transparent,#000 13%,#000 87%,transparent);border-radius:14px}.missing{text-align:center;padding:18px;color:#657588}article{content-visibility:auto;contain-intrinsic-size:auto 335px}#result{padding:12px;background:#edf4ff;border-radius:12px}video{max-height:48vh}</style>
+.photo{width:100%;height:156px;object-fit:contain;display:block;filter:brightness(1.115);mask-image:linear-gradient(transparent,#000 13%,#000 87%,transparent);border-radius:14px}.missing{text-align:center;padding:18px;color:#657588}article{content-visibility:auto;contain-intrinsic-size:auto 335px}#result{padding:12px;background:#edf4ff;border-radius:12px}video{max-height:48vh}#cam video{max-height:36vh}#cam button{margin:4px 0}#result{overflow-wrap:anywhere}.origin{color:#175275;font-weight:600}.origin:empty{display:none}</style>
 <header><small>◉ RADAR &nbsp; / &nbsp; CALÇADOS</small><h1>Conferência de exposição</h1><div id=percent></div><progress id=bar></progress><nav id=tabs></nav></header>
 <section><input type=search id=q placeholder="Bipe o SKU ou busque" aria-label="Busca"><button class=primary onclick="scan()">▥ Escanear</button><div style="width:100%" class=row><select id=mesa aria-label=Mesa><option value="">Todas as mesas</option></select><select id=filter aria-label=Filtro><option>Maior estoque</option><option>Ponta</option><option>Avaria</option><option>Última unidade</option><option>Grade completa</option></select></div></section>
 <dialog id=gate><h2>Radar · Calçados</h2><form onsubmit="event.preventDefault();unlock()"><p>Selecione a base JSON do Radar. Ela ficará salva só neste navegador.</p><input type=file id=baseFile accept=".json,application/json"><p id=errorMsg></p><button class=primary>Abrir conferência</button></form></dialog>
 <dialog id=editor><h3 id=heading></h3><p id=guide></p><textarea id=lines rows=7 style="width:100%;font-size:16px"></textarea><p id=problem role=alert></p><button onclick="editor.close()">Cancelar</button> <button class=primary onclick="applySizes()">Salvar</button></dialog>
-<div id=warn></div><details><summary>Numerações, relatório e nova conferência</summary><button onclick="editSizes('')">Importar numerações</button> <button onclick="localStorage.removeItem('radar.base');location.reload()">Fechar base</button><p>Os números do topo acompanham a mesa selecionada. Busca e filtros alteram só a lista. Bipe na busca com Enter ou use a câmera. Códigos de 12 caracteres usam os 8 primeiros. Um SKU cadastrado é marcado como exposto automaticamente. Para associar uma etiqueta, leia o código e informe o SKU de 8 caracteres.</p><button onclick="report()">Exportar tudo em CSV</button> <button onclick="restart()">Nova conferência</button><p>Dados locais neste navegador. A nova conferência mantém as etiquetas vinculadas.</p></details>
+<div id=warn></div><details><summary>Numerações, relatório e nova conferência</summary><button onclick="editSizes('')">Importar numerações</button> <button onclick="localStorage.removeItem('radar.base');location.reload()">Fechar base</button><p>Os números do topo acompanham a mesa selecionada. Busca e filtros alteram só a lista. Bipe na busca com Enter ou use a câmera. Códigos de 12 caracteres usam os 8 primeiros. A câmera registra a origem e pausa após a leitura. A busca com Enter conta como manual. Para associar uma etiqueta, leia o código e informe o SKU de 8 caracteres.</p><button onclick="report()">Exportar tudo em CSV</button> <button onclick="restart()">Nova conferência</button><p>Dados locais neste navegador. A nova conferência mantém as etiquetas vinculadas.</p></details>
 <div id=info class=muted></div><main id=list></main>
-<dialog id=cam><b>Leitura contínua · Exposição</b><video playsinline muted autoplay></video><p id=result role=status>Aponte para uma etiqueta por vez.</p><button id=undoScan hidden onclick="toast.querySelector('button').click();this.hidden=true;result.textContent='Última leitura desfeita. Retire a etiqueta do enquadramento.'">Desfazer última</button> <button onclick="cam.close()">Fechar câmera</button></dialog><div id=toast hidden></div>
+<dialog id=cam><b>QR Code ou código de barras</b><video playsinline muted autoplay></video><p id=result role=status>Aponte para uma etiqueta por vez.</p><button class=primary id=resumeScan hidden onclick="resumeReading()">Próxima etiqueta</button> <button id=undoScan hidden onclick="undoLast();this.hidden=true;result.textContent='Última leitura desfeita. Retire a etiqueta do enquadramento.'">Desfazer última</button> <button onclick="cam.close()">Fechar câmera</button></dialog><div id=toast hidden></div>
 <script>
 let raw
 const items=[],labels=['Pendente','Exposto','Não exposto'],key='radar.store.1'
@@ -75,29 +75,59 @@ for(let el of Array.from(list.children))if(!visible.has(el.dataset.id))el.remove
 if(!a.length){list.textContent='Nenhum produto neste filtro. Confira a mesa ou limpe a busca.';return}
 if(!list.children.length)list.textContent=''
 a.forEach((x,index)=>{let v=statusOf(x),card=cards.get(x.id)
-if(!card){card=document.createElement('article');card.dataset.id=x.id;cards.set(x.id,card);card.innerHTML=`<div class=row><i>${x.m}</i><code>${x.id}</code><em class=s${v}>${labels[v]}</em></div><img class=photo loading="${index<3?'eager':'lazy'}" decoding=async referrerpolicy=no-referrer src="${photo(x.id)}" alt="${x.name} • ${x.color}" onerror="retryPhoto(this,'${x.id}')"><strong>${x.name}</strong><span>${x.color}</span><div class=muted>${x.n} un. · Grade ${x.grade} ${x.flag?' · '+x.flag:''}</div><button class=sizes onclick="editSizes('${x.id}')"></button><div class=row><button class=yes onclick="mark('${x.id}',1)">✓ Exposto</button><button class=no onclick="mark('${x.id}',2)">Não exposto</button><button onclick="mark('${x.id}',0)">Reabrir</button></div>`}
-card.querySelector('.sizes').textContent='✎ '+sizeText(x);if(card.dataset.v!=v){card.dataset.v=v;let badge=card.querySelector('em');badge.textContent=labels[v];badge.className='s'+v;card.querySelector('button:last-child').hidden=!v}
+if(!card){card=document.createElement('article');card.dataset.id=x.id;cards.set(x.id,card);card.innerHTML=`<div class=row><i>${x.m}</i><code>${x.id}</code><em class=s${v}>${labels[v]}</em></div><img class=photo loading="${index<3?'eager':'lazy'}" decoding=async referrerpolicy=no-referrer src="${photo(x.id)}" alt="${x.name} • ${x.color}" onerror="retryPhoto(this,'${x.id}')"><strong>${x.name}</strong><span>${x.color}</span><div class=muted>${x.n} un. · Grade ${x.grade} ${x.flag?' · '+x.flag:''}</div><div class="origin muted"></div><button class=sizes onclick="editSizes('${x.id}')"></button><div class=row><button class=yes onclick="mark('${x.id}',1)">✓ Exposto · Manual</button><button class=no onclick="mark('${x.id}',2)">Não exposto</button><button onclick="mark('${x.id}',0)">Reabrir</button></div>`}
+card.querySelector('.sizes').textContent='✎ '+sizeText(x);let entry=state.s[x.id]
+card.querySelector('.origin').textContent=v?'Conferido via '+(entry.method||'origem não registrada')+' · '+entry.time:''
+if(card.dataset.v!=v){card.dataset.v=v;let badge=card.querySelector('em');badge.textContent=labels[v];badge.className='s'+v;card.querySelector('button:last-child').hidden=!v}
 if(list.children[index]!==card)list.insertBefore(card,list.children[index]||null)
 })
 }
-function mark(id,v){last=[id,state.s[id]];state.s[id]={v,time:new Date().toLocaleString('pt-BR')};save();draw();clearTimeout(timer);toast.hidden=false;toast.innerHTML=id+' · '+labels[v]+' <button onclick="state.s[last[0]]=last[1];save();draw();toast.hidden=true">Desfazer</button>';timer=setTimeout(()=>toast.hidden=true,4500)}
+function undoLast(){
+if(!last)return
+state.s[last[0]]=last[1];last=null;save();draw();toast.hidden=true
+}
+function mark(id,v,method='Manual'){
+let old=state.s[id]
+if(v===1&&old?.v===1&&old.method&&method==='Manual'&&old.method!=='Manual')return feedback('Já conferido via '+old.method+'. Reabra para alterar.')
+last=[id,old];state.s[id]={v,method,time:new Date().toLocaleString('pt-BR')}
+save();draw();clearTimeout(timer);toast.hidden=cam.open
+toast.innerHTML=id+' · '+labels[v]+' <button onclick="undoLast()">Desfazer</button>'
+timer=setTimeout(()=>toast.hidden=true,4500)
+}
 const catalog=new Map(items.map(x=>[x.id,x]))
 function resolveSKU(code){
-let linked=state.links[code]
-if(linked)return catalog.get(linked)
-return catalog.get(/^[A-Z0-9]{12}$/.test(code)?code.slice(0,8):code)
+if(catalog.has(code))return catalog.get(code)
+if(Object.hasOwn(state.links,code))return catalog.get(state.links[code])
+let decoded=code
+try{decoded=decodeURIComponent(code).toUpperCase()}catch{}
+let ids=new Set()
+for(let token of decoded.match(/[A-Z0-9]+/g)||[]){
+if(token.length!==8&&token.length!==12)continue
+let id=token.slice(0,8)
+if(catalog.has(id))ids.add(id)
+}
+return ids.size===1?catalog.get([...ids][0]):null
+}
+let paused=false
+function resumeReading(){
+paused=false;resumeScan.hidden=undoScan.hidden=true
+result.textContent='Aponte para uma etiqueta por vez.'
+}
+function pauseReading(){
+paused=true;resumeScan.hidden=false;undoScan.hidden=true
 }
 function feedback(msg){
 if(cam.open){result.textContent=msg;return}
 clearTimeout(timer);toast.textContent=msg;toast.hidden=false;timer=setTimeout(()=>toast.hidden=true,3700)
 }
 let pendingSearch
-function read(t){
+function read(t,method='Manual'){
+if(cam.open){if(paused)return;pauseReading()}
 let code=norm(t);if(!code)return
 clearTimeout(pendingSearch)
 let x=resolveSKU(code)
 if(!x){
-if(cam.open)return feedback('Não reconhecido · '+code+'. Para vincular, use a busca e Enter.')
+if(cam.open)return feedback(method+' sem SKU único cadastrado. Nada alterado. Confira o modelo/cor impresso ou use a busca manual.')
 if(!/^[A-Z0-9-]{6,32}$/.test(code))return feedback('Código inválido')
 let sku=prompt('Código '+code+' sem correspondência. Para vincular, informe o SKU de 8 caracteres da mesma peça.')
 if(!sku)return
@@ -107,9 +137,10 @@ state.links[code]=x.id;save()
 }
 q.value=''
 let already=statusOf(x)===1
-if(!already){mark(x.id,1);navigator.vibrate?.(70)}else draw()
-let msg=(already?'Já exposto':'✓ Exposto')+' · '+x.id+' · '+x.m+' · '+x.name+' · '+x.color+' · '+sizeText(x)+(x.flag.includes('Avaria')?' · AVARIA':'')+(mesa.value&&mesa.value!==x.m?' · Outra mesa':'')
-if(cam.open&&!already)undoScan.hidden=false
+let changed=!already||(method!=='Manual'&&(!state.s[x.id]?.method||state.s[x.id].method==='Manual'))
+if(changed){mark(x.id,1,method);navigator.vibrate?.(70)}else draw()
+let msg=(changed?'✓ Exposto':'Já exposto')+' via '+(state.s[x.id].method||'origem não registrada')+' · '+x.id+' · '+x.m+' · '+x.name+' · '+x.color+' · '+sizeText(x)+(x.flag.includes('Avaria')?' · AVARIA':'')+(mesa.value&&mesa.value!==x.m?' · Outra mesa':'')
+if(cam.open&&changed)undoScan.hidden=false
 if(cam.open||already)feedback(msg)
 else toast.firstChild.textContent=msg+' '
 if(!cam.open)q.focus()
@@ -119,23 +150,29 @@ mesa.onchange=filter.onchange=draw
 q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();read(q.value)}}
 function restart(){if(confirm('Limpar todas as marcações de todas as mesas? Exporte o relatório antes de confirmar.')){toast.hidden=true;state.s={};save();q.value=mesa.value='';filter.selectedIndex=0;tab=-1;draw()}}
 function report(){
-let rows=[['Mesa','SKU','Produto','Cor','Estoque','Grade','Sinalização','Exposição','Registro','Numerações','Etiquetas'],...items.map(x=>[x.m,x.id,x.name,x.color,x.n,x.grade,x.flag,labels[statusOf(x)],state.s[x.id]?.time||'',sizeText(x),Object.keys(state.links).filter(k=>state.links[k]==x.id).join(' ')])]
+let rows=[['Mesa','SKU','Produto','Cor','Estoque','Grade','Sinalização','Exposição','Registro','Método','Numerações','Etiquetas'],...items.map(x=>[x.m,x.id,x.name,x.color,x.n,x.grade,x.flag,labels[statusOf(x)],state.s[x.id]?.time||'',state.s[x.id]?.method||'',sizeText(x),Object.keys(state.links).filter(k=>state.links[k]==x.id).join(' ')])]
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(c=>'"'+c+'"').join(';')).join('\r\n')],{type:'text/csv'}));a.download='Radar-'+Date.now()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 async function scan(){
-let video=cam.querySelector('video'),stream,previous='',seen=0
+let video=cam.querySelector('video'),stream,previous=''
 try{
 let detector=new BarcodeDetector()
-stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}}})
+stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}})
 video.srcObject=stream;cam.onclose=()=>{stream.getTracks().forEach(t=>t.stop());video.srcObject=null}
-undoScan.hidden=true;result.textContent='Aponte para uma etiqueta por vez.';cam.showModal();await video.play()
+resumeReading();toast.hidden=true;cam.showModal();await video.play()
 while(cam.open&&video.srcObject===stream){
+if(paused){await new Promise(resolve=>setTimeout(resolve,180));continue}
 let hits=await detector.detect(video)
 if(!cam.open||video.srcObject!==stream)return
-if(hits.length>1)feedback('Enquadre apenas uma etiqueta.')
-else if(hits.length){
-let code=hits[0].rawValue,now=Date.now()
-if(previous!==code||now-seen>1800){previous=code;read(code)}
-seen=now
+if(!hits.length)previous=''
+else if(hits.length>1)feedback('Enquadre apenas uma etiqueta.')
+else {
+let {rawValue:code,format}=hits[0]
+if(previous!==code){
+previous=code
+let via=format==='qr_code'?'QR Code':['code_128','code_39','code_93','ean_13','ean_8','upc_a','upc_e','itf','codabar'].includes(format)?'Código de barras':''
+if(via)read(code,via)
+else{pauseReading();feedback('Formato não identificado. Confira manualmente.')}
+}else feedback('Retire a etiqueta anterior e aponte para a próxima.')
 }
 await new Promise(resolve=>setTimeout(resolve,170))
 }
